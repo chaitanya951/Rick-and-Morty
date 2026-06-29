@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick and Morty Search</title>
+    <style>
+        #character-image{
+            width: 200px;
+            height: 200px;
+            margin-top: 20px;
+        }
+
+        #cobo{
+            width: 300px;
+            height: 500px;
+            border-radius: 10px;
+            border: 1px solid black;
+            background-color: rgb(223, 234, 241);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <input type="text" id="name" placeholder="Enter Character Name">
+    <button onclick="fetchCharacter()">Fetch Character</button>
+
+    <br><br>
+
+    <div id="cobo" >
+        <img id="character-image">
+        <p id="characters"></p>
+        <p id = "character-gender"></p>
+        <p id="character-status"></p>
+        <p id="character-species"></p>
+        <p id="character-origin"></p>
+    </div>
+
+
+    <script>
+
+        async function fetchCharacter() {
+
+            try {
+
+                const name = document.getElementById("name").value;
+
+                const response = await fetch(`https://rickandmortyapi.com/api/character/?name=${name}`);
+
+                if (!response.ok) {
+                    throw new Error("Character Not Found");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("characters").textContent = "Characters Name:  "+data.results[0].name;
+                document.getElementById("character-status").textContent = "Character status:  " + data.results[0].status;
+                document.getElementById("character-species").textContent = "Character species:   " + data.results[0].species;
+                document.getElementById("character-image").src = data.results[0].image;
+                document.getElementById("character-gender").textContent = "Character gender:  " + data.results[0].gender;
+                document.getElementById("character-origin").textContent = "Character origin:  " + data.results[0].origin.name;
+
+            }
+
+            catch (error) {
+
+                document.getElementById("characters").innerHTML =
+                `<h2>${error.message}</h2>`;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
